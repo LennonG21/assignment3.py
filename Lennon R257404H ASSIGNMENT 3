@@ -1,0 +1,206 @@
+# ===== Task 1 =====
+def classify_number():
+while True:
+try:
+num = int(input("Enter an integer: "))
+if num > 0:
+return "Positive"
+elif num < 0:
+return "Negative"
+else:
+return "Zero"
+except ValueError:
+print("Invalid input. Please enter a valid integer.")
+# ===== Task 2 =====
+def calculate_average(*args):
+"""
+Calculate the average of a variable number of arguments.
+Parameters:
+*args: Variable number of numerical arguments
+Returns:
+float: The average of the provided numbers
+Raises:
+ZeroDivisionError: If no arguments are provided
+"""
+if len(args) == 0:
+return 0
+return sum(args) / len(args)
+# ===== Task 3 =====
+def get_valid_number():
+while True:
+try:
+num = float(input("Enter a number: "))
+return num
+except ValueError:
+print("Invalid input. Please enter a valid number.")
+# ===== Task 4 =====
+def handle_names_file():
+names = ["Alice", "Bob", "Charlie", "Diana", "Eve"]
+# Write names to file
+with open("names.txt", "w") as file:
+for name in names:
+file.write(name + "\n")
+# Read names from file and print
+with open("names.txt", "r") as file:
+print("Names from file:")
+for line in file:print(line.strip())
+# ===== Task 5 =====
+def convert_temperatures():
+celsius_temps = [0, 10, 20, 30, 40, 100]
+fahrenheit_temps = list(map(lambda c: c * 9 / 5 + 32, celsius_temps))
+print("Celsius:", celsius_temps)
+print("Fahrenheit:", fahrenheit_temps)
+# ===== Task 6 =====
+def divide_numbers(numerator, denominator):
+try:
+result = numerator / denominator
+return result
+except ZeroDivisionError:
+print("Error: Division by zero is not allowed.")
+except TypeError:
+print("Error: Both numerator and denominator must be numbers.")
+# ===== Task 7 =====
+class NegativeNumberError(Exception):
+"""Custom exception for negative numbers"""
+pass
+def check_positive(number):
+if number < 0:
+raise NegativeNumberError("Negative numbers are not allowed")
+return number
+def demonstrate_custom_exception():
+try:
+check_positive(-5)
+except NegativeNumberError as e:
+print(f"Caught custom exception: {e}")
+# ===== Task 8 =====
+import random
+def generate_random_numbers():
+random_numbers = [random.randint(1, 100) for _ in range(10)]
+average = sum(random_numbers) / len(random_numbers)
+print("Random numbers:", random_numbers)
+print("Average:", average)
+# ===== Task 9 =====
+import redef regex_exercises():
+# I. Extract email addresses
+text = "Contact us at info@example.com or support@company.com for
+assistance."
+emails = re.findall(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-
+z]{2,}\b', text)
+print("Emails found:", emails)
+# II. Validate date format
+date = "2023-10-15"
+date_pattern = r'^\d{4}-\d{2}-\d{2}$'
+is_valid_date = bool(re.match(date_pattern, date))
+print(f"Date {date} is valid: {is_valid_date}")
+# III. Replace words
+text = "The cat sat on the mat. The cat was happy."
+replaced_text = re.sub(r'\bcat\b'
+, 'dog', text)
+print("After replacement:", replaced_text)
+# IV. Split by non-alphanumeric characters
+text = "Hello, world! How are you today?"
+split_text = re.split(r'[^a-zA-Z0-9]', text)
+print("Split text:", [s for s in split_text if s]) # Filter out empty
+strings
+# ===== Task 10 =====
+import socket
+def simple_server():
+# Server code (would typically run in a separate process/script)
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server_socket.bind(('localhost', 12345))
+server_socket.listen(1)
+print("Server is listening...")
+conn, addr = server_socket.accept()
+conn.send(b"Hello from server!")
+conn.close()
+server_socket.close()
+def simple_client():
+# Client code
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+try:
+client_socket.connect(('localhost', 12345))
+message = client_socket.recv(1024)
+print("Received from server:", message.decode())
+except ConnectionRefusedError:
+print("Could not connect to the server")
+finally:
+client_socket.close()# ===== Task 11 =====
+"""
+API (Application Programming Interface) is a set of rules and protocols that
+allows
+different software applications to communicate with each other.
+To make a GET request using the requests library in Python:
+1. Install the requests library if not already installed: pip install
+requests
+2. Import the library: import requests
+3. Make the request: response = requests.get('https://api.example.com/data')
+4. Check the status code: if response.status_code == 200:
+5. Process the response data: data = response.json()
+Example:
+import requests
+response = requests.get('https://jsonplaceholder.typicode.com/posts/1')
+if response.status_code == 200:
+data = response.json()
+print(data)
+else:
+print('Request failed with status code:', response.status_code)
+Connecting to a SQLite database using Python:
+1. Import the sqlite3 module: import sqlite3
+2. Establish a connection to the database: conn =
+sqlite3.connect('database.db')
+3. Create a cursor object: cursor = conn.cursor()
+4. Execute SQL queries: cursor.execute('SELECT * FROM table_name')
+5. Fetch results: results = cursor.fetchall()
+6. Commit changes if modifying data: conn.commit()
+7. Close the connection: conn.close()
+Steps explanation:
+- Importing the module provides the necessary functions to work with SQLite
+- Connecting creates or opens the database file
+- The cursor allows executing SQL commands
+- execute() runs the SQL query
+- fetchall() retrieves all results from a SELECT query
+- commit() saves changes to the database
+- close() ensures proper cleanup and release of resources
+"""
+# Run all functions to demonstrate
+if __name__ == "__main__":
+print("=== Task 1 ===")
+result = classify_number()
+print(f"Classification: {result}\n")
+print("=== Task 2 ===")
+avg = calculate_average(10, 20, 30, 40, 50)
+print(f"Average: {avg}\n")
+print("=== Task 3 ===")
+num = get_valid_number()print(f"Valid number entered: {num}\n")
+print("=== Task 4 ===")
+handle_names_file()
+print()
+print("=== Task 5 ===")
+convert_temperatures()
+print()
+print("=== Task 6 ===")
+result = divide_numbers(10, 2)
+print(f"Division result: {result}\n")
+print("=== Task 7 ===")
+demonstrate_custom_exception()
+print()
+print("=== Task 8 ===")
+generate_random_numbers()
+print()
+print("=== Task 9 ===")
+regex_exercises()
+print()
+print("=== Task 10 ===")
+print("Note: For the client-server task, you would typically run the
+server")
+print("and client in separate processes. Here's a simplified
+demonstration:")
+# For a proper demonstration, you would need to run server and client
+separately
+# For now, we'll just show the code without execution
+print("Server and client code is defined but not executed in this
+demo\n")
+print("=== Task 11 ===")
+print("API explanation and SQLite connection steps are provided as
+comments")
+print("in the code above.")
